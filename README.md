@@ -27,6 +27,8 @@ These are the main modifications to the original VpopMail program released by In
   
 - Password hashing has been improved by [yitzhaq](https://github.com/yitzhaq). Now `vpopmail` offers SHA-512 (by TLK games guys), `libcrypt` and `Argon2id` hashes, which are stronger than the original MD5. [yitzhaq](https://github.com/yitzhaq) also committed several bug and security fixes.
 
+- A password strength feature, realized ages ago by Matt Brookings, was added to the codebase.
+
 - The MySQL database schema has been revised by switching all `char` columns to `varchar`.
   
 - The s/qmail _cdb_ feature gets `vpopmail` to locate correctly the `qmail` _assign.cdb_ for s/qmail users.
