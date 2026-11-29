@@ -16,23 +16,22 @@ These are the main modifications to the original VpopMail program released by In
 - `sql-aliasdomains`, which makes `VpopMail` save the aliasdomains to MySQL. This makes the `dovecot` sql auth driver aware of the aliasdomains, provided that you modify
   the sql query as well (see [here](doc/README.sql-aliasdomains.md) for more info).
 
-- `dovecot-sql-procedures` patch. It is an extension of the previous one for those who have one table for each domain (`--disable-many-domains`).
-  In this case the `dovecot`'s sql auth driver must use customized queries to connect to the sql database. With this patch `vpopmail` installs the sql procedures and
+- `dovecot-sql-procedures` is an extension of the previous one for those who have one table for each domain (`--disable-many-domains`).
+  In this case the `dovecot`'s sql auth driver must use customized queries to connect to the sql database. With this feature `vpopmail` installs the sql procedures and
   functions in the database when you create a new domain. The procedures can be called by `dovecot` to perform the auth. More info [here](doc/README.dovecor-sql-procedures.md).
   
-- Former _defaultdelivery_ feature is now enabled by default. The `vdelivermail` program has been widely revised over the years. In version 5.7.x Rohan Carly added the
-  _etc/vdefaultdelivery_ file, which holds the default delivery program; a `:default` sql `valias` executes this file same file. `vdelivermail` has now an 
-  _etc/vdelivermail.ini_ confoguration file and log capabilities in `json` format.  
-  Have a look to the [doc/README.defaultdelivery.md](doc/README.defaultdelivery.md).
+- Former _defaultdelivery_ feature is now enabled by default. The `vdelivermail` program has been widely revised over the years. In version 5.7.x [Rohan Carly](https://github.com/rohan-bb69) added the
+  _etc/vdefaultdelivery_ file, which holds the default delivery program; a `:default` sql `valias` executes this same file. `vdelivermail` has now an 
+  _etc/vdelivermail.ini_ configuration file and log capabilities in `json` format.  
+  Have a look to [doc/README.defaultdelivery.md](doc/README.defaultdelivery.md).
   
-- Password hashing was Improved password by @yitzhaq. Now `vpopmail` offers SHA-512 (by TLK games guys), `libcrypt` and `Argon2id` hashes, which are stronger than
-  the original MD5. @yitzhaq also committed several bug and security fixes.
+- Password hashing has been improved by [yitzhaq](https://github.com/yitzhaq). Now `vpopmail` offers SHA-512 (by TLK games guys), `libcrypt` and `Argon2id` hashes, which are stronger than the original MD5. [yitzhaq](https://github.com/yitzhaq) also committed several bug and security fixes.
 
-- The MySQL database schema has been revised switching all `char` columns to `varchar`.
+- The MySQL database schema has been revised by switching all `char` columns to `varchar`.
   
 - The s/qmail _cdb_ feature gets `vpopmail` to locate correctly the `qmail` _assign.cdb_ for s/qmail users.
   
-- The _recipient check_ for s/qmail users can be used with Erwin Hoffmann's s/qmail to accomplish the recipient check. 
+- The _recipient check_ feature can be used with Erwin Hoffmann's [s/qmail](https://www.fehcom.de/sqmail/sqmail.html) to accomplish the recipient check. 
   Look [here](doc/README/vrcptcheck.md) for more info.
 
 - A fix to the following issues (patch by Ali Erturk TURKER):
