@@ -5,7 +5,7 @@ with full support for many POP/IMAP servers.
 
 Following the abandonment of the Inter7 project by its original authors (2013), the `VpopMail` codebase has been updated via patches released by various programmers.
 In 2022, [TLK games](https://github.com/brunonymous/vpopmail) initiated an update project, incorporating all patches available online -including my own- along with
-other enhancements. Following the abandonment of that project in 2024, I decided to take over the maintenance of `VpopMail`, starting from version 5.6.2.
+other enhancements. After the abandonment of that project in 2024, I decided to take over the maintenance of `VpopMail`, starting from version 5.6.2.
 Further information regarding the authors can be found in the [Changelog.md](Chnagelog.md) file, while the log on my [GitHub](https://github.com/sagredo-dev/vpopmail)
 repository preserves the historical attribution for all commits, as sourced from [DerDakon/vpopmail](https://github.com/DerDakon/vpopmail).
 
