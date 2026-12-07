@@ -1486,7 +1486,7 @@ install-data-local: vdelivermail.ini.install vdelivermail.logrotate.install
 	if test @MANY_DOMAINS@ = 0; then \
 		if test ! -r $(DOVECOT_SQL); then \
 			$(INSTALL) -o root -m 0644 \
-			dovecot/disable-many-domains_procedures.sql $(DOVECOT_SQL); \
+			sql/disable-many-domains_procedures.sql $(DOVECOT_SQL); \
 		fi \
 	fi
 
