@@ -1,5 +1,9 @@
 # ChangeLog
 
+unreleased
+  - Generate inc_deps with CPPFLAGS to propagate external header paths
+  - dovecot/disable-many-domains_procedures.sql moved to sql/ dir
+
 5.7.2 - Nov 28, 2026
   - Fix non-POSIX shell conditionals in configure.ac
   - Makefile.am: propagate LDFLAGS in lib_deps for downstream linking. This solves a qmail
