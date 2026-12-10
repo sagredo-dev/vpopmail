@@ -3,6 +3,7 @@
 unreleased
   - Generate inc_deps with CPPFLAGS to propagate external header paths
   - dovecot/disable-many-domains_procedures.sql moved to sql/ dir
+  - purge_vlog script now purges records older than a week (was 1 month)
 
 5.7.2 - Nov 28, 2026
   - Fix non-POSIX shell conditionals in configure.ac

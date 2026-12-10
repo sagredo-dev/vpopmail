@@ -34,7 +34,7 @@ PORT=$(sed -n "/#/! s/^.*|\(.*\)|.*|.*|.*/\1/p" $VPOPMAIL_MYSQL_CONFIG)
 # Run the query
 $MYSQLBIN -u"$USR" -p"$PWD" -h "$HOST" -P "$PORT" "$DB" << __EOF__
 DELETE FROM vpopmail.vlog
-WHERE timestamp < UNIX_TIMESTAMP(DATE_FORMAT(NOW(), '%Y-%m-01'));
+WHERE timestamp < UNIX_TIMESTAMP(NOW() - INTERVAL 7 DAY);
 __EOF__
 
 exec "$@"
