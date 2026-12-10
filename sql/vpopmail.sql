@@ -132,7 +132,8 @@ CREATE TABLE IF NOT EXISTS `vlog` (
   KEY `domain_idx` (`domain`),
   KEY `remoteip_idx` (`remoteip`),
   KEY `error_idx` (`error`),
-  KEY `message_idx` (`message`)
+  KEY `message_idx` (`message`),
+  KEY `timestamp_idx` (`timestamp`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
