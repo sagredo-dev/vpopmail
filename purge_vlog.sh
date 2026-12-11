@@ -4,6 +4,12 @@
 
 set -e
 
+DAYS=${1-7}
+# $DAYS must be a number
+case $DAYS in
+  ''|*[!0-9]*) echo "Invalid number of days" >&2; exit 1 ;;
+esac
+
 MYSQLBIN=$(command -v mysql)
 if [ -z "$MYSQLBIN" ]; then
   echo "mysql client not found" >&2
@@ -34,7 +40,5 @@ PORT=$(sed -n "/#/! s/^.*|\(.*\)|.*|.*|.*/\1/p" $VPOPMAIL_MYSQL_CONFIG)
 # Run the query
 $MYSQLBIN -u"$USR" -p"$PWD" -h "$HOST" -P "$PORT" "$DB" << __EOF__
 DELETE FROM vpopmail.vlog
-WHERE timestamp < UNIX_TIMESTAMP(NOW() - INTERVAL 7 DAY);
+WHERE timestamp < UNIX_TIMESTAMP(NOW() - INTERVAL ${DAYS} DAY);
 __EOF__
-
-exec "$@"
