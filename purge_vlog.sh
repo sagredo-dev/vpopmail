@@ -10,10 +10,13 @@ case $DAYS in
   ''|*[!0-9]*) echo "Invalid number of days" >&2; exit 1 ;;
 esac
 
-MYSQLBIN=$(command -v mysql)
+MYSQLBIN=$(command -v mariadb)
 if [ -z "$MYSQLBIN" ]; then
-  echo "mysql client not found" >&2
-  exit 1
+  MYSQLBIN=$(command -v mysql)
+  if [ -z "$MYSQLBIN" ]; then
+    echo "mariadb/mysql client not found" >&2
+    exit 1
+  fi
 fi
 
 # get the vpopmail dir
